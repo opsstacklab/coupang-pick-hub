@@ -7,7 +7,7 @@
 - `data/prices.json` — 상품·카테고리·날짜별 가격 이력의 단일 원본
 - `tools/generate.py` — prices.json으로 허브/상품/비교 페이지, llms.txt, llms-full.txt, sitemap.xml 재생성
 - `tools/fetch_prices.py` — 쿠팡파트너스 API로 오늘 가격을 가져와 prices.json에 추가 (키 없으면 수동 모드)
-- `.github/workflows/price-refresh.yml` — 매일 09:30 KST 수집 → 재생성 → 커밋 → IndexNow 핑
+- `.github/workflows/price-refresh.yml` — **미구현 / 추후 추가 예정**. 매일 09:30 KST 수집 → 재생성 → 커밋 → IndexNow 핑 자동화용 워크플로로 계획만 되어 있고, 현재 레포에는 파일이 없다.
 
 체크리스트(howto) 페이지와 assets는 정적이라 생성기가 건드리지 않는다.
 
@@ -22,7 +22,7 @@
 ```
 
 3. `python3 tools/generate.py` 실행 후 커밋한다.
-   (워크플로를 수동 실행해도 된다. prices.json만 커밋하면 다음 날 자동 재생성된다.)
+   (자동 갱신 워크플로는 아직 미구현이라 수동 실행할 워크플로가 없다. prices.json만 커밋해도 페이지는 자동으로 바뀌지 않으므로 generate.py를 직접 실행해 그 결과 페이지도 함께 커밋해야 한다.)
 
 같은 날짜 항목을 또 넣으면 마지막 값이 그날 마감가가 된다.
 기록이 3일 이상 쌓이면 최저·평균 대비 위치 문구가 자동으로 켜진다.
@@ -33,9 +33,10 @@
 
 1. 파트너스 콘솔에서 Access Key / Secret Key를 발급받는다.
 2. GitHub 레포 Settings → Secrets and variables → Actions에
-   `COUPANG_ACCESS_KEY`, `COUPANG_SECRET_KEY` 두 개를 등록한다.
+   `COUPANG_ACCESS_KEY`, `COUPANG_SECRET_KEY` 두 개를 등록한다. (워크플로 구현 후 사용)
    키를 코드·파일·채팅에 적지 않는다.
-3. 워크플로를 수동 실행해 응답이 맞는지 한 번 확인한다.
+3. 현재는 로컬에서 `COUPANG_ACCESS_KEY=... COUPANG_SECRET_KEY=... python3 tools/fetch_prices.py`로
+   직접 실행해 응답이 맞는지 한 번 확인한다. (자동 실행 워크플로는 미구현 / 추후 추가 예정)
    상품 검색 결과에서 productId가 같은 항목의 productPrice를 쓴다.
    검색에서 못 찾은 상품은 기존 값을 유지하고 로그에 남는다.
 
