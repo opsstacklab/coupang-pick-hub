@@ -19,4 +19,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://whdgus1021-png.github.io/coupang-pick-hub/sitemap.xml
+Sitemap: https://opsstacklab.github.io/coupang-pick-hub/sitemap.xml

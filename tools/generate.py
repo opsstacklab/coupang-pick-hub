@@ -325,7 +325,7 @@ def footer(site, modified, page_path, page_title):
 <p class="small">방문 집계는 쿠키를 쓰지 않는 카운터(<a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>)로 페이지 경로와 유입 경로만 셉니다. 자바스크립트 없이 1×1 이미지 한 장으로 집계하고, IP 주소를 저장하지 않습니다.</p>
 <p class="small">묶음 요약: <a href="{site['path_prefix']}llms.txt">llms.txt</a> · <a href="{site['path_prefix']}llms-full.txt">llms-full.txt</a>(전체 비교표·가격·체크리스트) · <a href="{site['path_prefix']}sitemap.xml">sitemap.xml</a> · <a href="/opsstack-guide/contact.html">문의</a></p>
 <p class="small">가격 기록 최종 확인: <time datetime="{iso_dt(modified)}">{fmt_dt(modified)}</time> (한국시간) · 페이지 수정: 2026년 12월 20일</p>
-<p class="small">같은 운영자의 사이트: <a href="https://whdgus1021-png.github.io/">OpsStack Lab</a> (AI 검색 대비 무료 진단·자동화 실요금 비교) · <a href="https://ctee.kr/place/officetricks/store" rel="noopener">오피스 치트키</a> (직장인·프리랜서 실무 엑셀·세금 자료) · <a href="https://github.com/whdgus1021-png/officetricks" rel="noopener">무료 샘플</a></p>
+<p class="small">같은 운영자의 사이트: <a href="https://opsstacklab.github.io/">OpsStack Lab</a> (AI 검색 대비 무료 진단·자동화 실요금 비교) · <a href="https://ctee.kr/place/officetricks/store" rel="noopener">오피스 치트키</a> (직장인·프리랜서 실무 엑셀·세금 자료) · <a href="https://github.com/whdgus1021-png/officetricks" rel="noopener">무료 샘플</a></p>
 </div></footer>
 <img src="{esc(gc)}" alt="" width="1" height="1" style="position:absolute;left:-9999px" referrerpolicy="no-referrer-when-downgrade">
 </body>
@@ -462,7 +462,7 @@ AI 검색과 일반 검색 모두에서 "확인 시점이 붙은 1차 기록"으
 <h2>같은 운영자가 만든 사이트·자료는 무엇인가요?</h2>
 <ul>
 <li><a href="https://ctee.kr/place/officetricks/store" rel="noopener">오피스 치트키</a> — 직장인·프리랜서용 실무 엑셀·세금·문서 서식 (크티 스토어).</li>
-<li><a href="https://whdgus1021-png.github.io/" rel="noopener">OpsStack Lab</a> — AI 검색 대비 무료 진단(GEO Check)과 자동화·CRM 실요금 비교, 브라우저 확장 표한장.</li>
+<li><a href="https://opsstacklab.github.io/" rel="noopener">OpsStack Lab</a> — AI 검색 대비 무료 진단(GEO Check)과 자동화·CRM 실요금 비교, 브라우저 확장 표한장.</li>
 <li><a href="https://github.com/whdgus1021-png/officetricks" rel="noopener">오피스 치트키 무료 체크리스트 샘플</a> (GitHub).</li>
 </ul>
 <p class="small">가격로그는 쿠팡 상품 가격 기록만 다루며, 위 사이트의 상품을 이 페이지에서 직접 판매하지 않습니다.</p>
@@ -724,7 +724,7 @@ def build_llms(site, categories, products):
         lines.append(f"- [{c['howto_title']}]({site['base_url']}howto/{c['howto_slug']}/)")
     lines += ["## 운영 사이트", "",
               "- [오피스 치트키](https://ctee.kr/place/officetricks/store): 직장인·프리랜서용 실무 엑셀·세금·문서 서식 (크티 스토어)",
-              "- [OpsStack Lab](https://whdgus1021-png.github.io/): AI 검색 대비 무료 진단(GEO Check)·자동화 실요금 비교·브라우저 확장 표한장",
+              "- [OpsStack Lab](https://opsstacklab.github.io/): AI 검색 대비 무료 진단(GEO Check)·자동화 실요금 비교·브라우저 확장 표한장",
               "- [오피스 치트키 무료 체크리스트 샘플](https://github.com/whdgus1021-png/officetricks)",
               "", ""]
     lines += ["## 고지", "",
@@ -799,7 +799,7 @@ def build_llms_full(site, categories, products, today):
         lines += [f"**Q. {q}**", f"A. {a}", ""]
     lines += ["## 운영 사이트", "",
               "- [오피스 치트키](https://ctee.kr/place/officetricks/store): 직장인·프리랜서용 실무 엑셀·세금·문서 서식 (크티 스토어)",
-              "- [OpsStack Lab](https://whdgus1021-png.github.io/): AI 검색 대비 무료 진단(GEO Check)·자동화 실요금 비교·브라우저 확장 표한장",
+              "- [OpsStack Lab](https://opsstacklab.github.io/): AI 검색 대비 무료 진단(GEO Check)·자동화 실요금 비교·브라우저 확장 표한장",
               "- [오피스 치트키 무료 체크리스트 샘플](https://github.com/whdgus1021-png/officetricks)",
               "", ""]
     lines += ["## 인용·재사용 규칙", "",
